@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+	xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:mvc="http://www.springframework.org/schema/mvc"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:c="http://www.springframework.org/schema/c"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:task="http://www.springframework.org/schema/task"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans
+		http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context
+		http://www.springframework.org/schema/context/spring-context.xsd
+		http://www.springframework.org/schema/mvc 
+		http://www.springframework.org/schema/mvc/spring-mvc.xsd
+		http://www.springframework.org/schema/task
+		http://www.springframework.org/schema/task/spring-task-3.0.xsd">	
+	
+	<context:component-scan base-package="tosp" />
+
+	<mvc:annotation-driven />
+	
+	<context:annotation-config />
+
+	<!-- <mvc:resources mapping="/resources/**" location="/resources/" /> -->
+	<mvc:resources mapping="/**" location="/" />
+	<mvc:resources mapping="/resources/**" location="/resources/" />
+
+
+	<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver" p:prefix="/" p:suffix=".jsp" />
+
+	<bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+    	<!-- Colocar também no standalone-tosp.xml >
+    		>> subsystem="xmlns="urn:jboss:domain:undertow:1.2"" 
+    		>>>> http-listener colocar max-post-size="278435456"  -->
+    	 <!-- <http-listener name="default" socket-binding="http" max-post-size="278435456"/> -->
+    	
+    	<property name="maxUploadSize" value="268435456"/> <!-- 256 megs -->
+    	<property name="defaultEncoding" value="utf-8"/>
+	</bean>
+
+	<import resource="classpath:/META-INF/spring/tosp-spring-interceptors.xml" />
+	
+	 <bean name="applicationVersion" class="tosp.foundation.core.cohesivemechanism.coutil.CoApplicationVersionUtils"/>
+
+	<!-- <task:annotation-driven /> -->
+
+</beans>

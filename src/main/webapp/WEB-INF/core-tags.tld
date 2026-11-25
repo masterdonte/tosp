@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<taglib xmlns="http://java.sun.com/xml/ns/j2ee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee http://java.sun.com/xml/ns/j2ee/web-jsptaglibrary_2_0.xsd"
+	version="2.0">
+
+	<tlib-version>1.1</tlib-version>
+	<short-name>co</short-name>
+	<uri>http://tosp/core</uri>
+
+	<tag>
+    	<name>localization</name>
+		<tag-class>tosp.foundation.core.cohesivemechanism.colocalizationmanager.CoLocalizationTag</tag-class>
+		<body-content>empty</body-content>
+		<attribute>
+			<name>key</name>
+			<required>true</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+	</tag>
+	<tag> 
+    	<name>report</name> 
+    	<tag-class>tosp.common.exd.cohesivemechanism.report.ReportTag</tag-class> 
+    	<body-content>empty</body-content>
+    	<attribute>
+			<name>identificacaoRecurso</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+		<attribute>
+			<name>controller</name>
+			<required>true</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute> 
+  	</tag>
+  	<tag> 
+    	<name>printer</name> 
+    	<tag-class>tosp.common.exd.cohesivemechanism.report.PrinterTag</tag-class> 
+    	<body-content>empty</body-content>
+    	<attribute>
+			<name>identificacaoRecurso</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+		<attribute>
+			<name>controller</name>
+			<required>true</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute> 
+		<attribute>
+			<name>classe</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute> 
+		<attribute>
+			<name>titulo</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+		<attribute>
+			<name>show</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute> 
+  	</tag>
+  	
+</taglib>

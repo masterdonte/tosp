@@ -1,0 +1,34 @@
+<%@page language="java" contentType="text/html; charset=ISO8859-1" 	pageEncoding="ISO8859-1" session="false"%>
+<%@ taglib uri="http://tosp/core" prefix="co"%>
+
+<script type="text/javascript">
+	var KDFilterParamsDevice = {"codigo" : "VSV60189"};
+	var KDFilterParams = {
+			"dispositivoId": "",
+			"tipoES":  1,
+			"fluxoId": 17,
+			"codigoOcr": "HOC0212",
+			"codigoBio": "HBI0112",
+			"codigoPmv": "HCS0803",//"HCS0803",
+			"codigoCan": "HAN0228"
+	};
+	
+</script>
+
+<div class="container-fluid conteudo">
+		<div class="row-fluid">
+			<div class="apl-bg-forms">
+				<header class="clearfix">
+					<h4 id="pageTitle"><co:localization key='titleFluxoGateSaidaPan1' /></h4>
+					<button type="button" class="apl-ad-fav pull-right"
+						data-toggle="tooltip" data-placement="bottom"
+						title="Adicionar favorito">
+						<i class="fa fa-star fa-lg"></i>
+					</button>
+				</header>
+					
+				<%@include file="GatePanModelo.jsp" %>
+	
+			</div>
+		</div>				
+</div>

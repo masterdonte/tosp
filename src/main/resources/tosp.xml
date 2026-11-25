@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE xml>
+<tosp>
+	<audit>
+		<entity name="modulo.entidade">
+			<isAuditable>false</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="nucleus.veiculocarrier">
+			<isAuditable>false</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="nucleus.organizacaooperacional">
+			<isAuditable>false</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="bill.notacobranca">
+			<isAuditable>false</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="nucleus.navio">
+			<isAuditable>true</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="age.transportebuffer">
+			<isAuditable>true</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="nucleus.operacaojanela">
+			<isAuditable>true</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="nucleus.operacaonavio">
+			<isAuditable>true</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="nucleus.movimentacao">
+			<isAuditable>true</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="nucleus.naviomovimento">
+			<isAuditable>true</isAuditable>
+		</entity>
+	</audit>
+	<!-- ENTIDADES DOS PLUGINS -->
+	<audit>
+		<entity name="celulose.tremautorizacaoacesso">
+			<isAuditable>false</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="celulose.trempassagemnivel">
+			<isAuditable>false</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="hardware.flowmeter">
+			<isAuditable>false</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="programacaonavio.pedidoatracacao">
+			<isAuditable>true</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="programacaonavio.servicobordo">
+			<isAuditable>true</isAuditable>
+		</entity>
+	</audit>
+	<audit>
+		<entity name="programacaonavio.marcacaomanobra">
+			<isAuditable>true</isAuditable>
+		</entity>
+	</audit>
+</tosp>

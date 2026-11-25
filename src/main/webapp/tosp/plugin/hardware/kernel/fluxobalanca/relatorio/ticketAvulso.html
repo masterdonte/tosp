@@ -1,0 +1,58 @@
+<!DOCTYPE html> 
+<html> 
+	<head> 
+		<meta charset="iso-8859-1">
+		<meta http-equiv='X-UA-Compatible' content='IE=edge'> 
+		<title>Ticket</title> 
+    	<meta name='viewport' content='width=device-width, initial-scale=1'> 
+	</head> 
+	<style> 
+		html, body{ margin: 0; padding: 0;}  @page { margin: 0}
+    	.bilhete { display: block; margin: 5px; font-family: 'Calibri'; padding: 5px; width: 300px; } 
+    	.topo { position: relative; display: inline-block; font-family: 'Calibri'; } 
+    	.titulo { font-size: 18px; } 
+    	.barraTitulo { border-top: 2px solid; margin-bottom: 20px; padding-top: 5px; font-size: 14px; font-weight: bold; } 
+    	.bloco01BarraTitulo { float: left; } 
+    	.bloco02BarraTitulo { float: right; } 
+    	.conteudo { display: inline-block; font-size: 13px; width: 100%; } 
+    	.itemConteudoLeft { float:left; margin-right: 25px; width: 40% }     	
+    	.rodape {margin-bottom: 20px; padding-top: 5px; font-size: 9px; font-weight: bold; } 
+	</style> 
+	<body> 
+		<div class='bilhete'> 
+			<div class='topo'>     	
+				<img src='/tosp/tosp/plugin/hardware/kernel/fluxobalanca/relatorio/logo_emap.png' width='35%' style='float: left'> 
+			</div> 
+			<div style='display:block; text-align: center'> 
+				<h1 class='titulo'>TICKET AVULSO</h1> 
+			</div> 
+			<div class='barraTitulo'> 
+				<div class='bloco01BarraTitulo'>Nº CONTROLE: %P01 </div> <div class='bloco02BarraTitulo'>BALANCA: %P02</div> 
+			</div> 
+			<div class='conteudo'>
+				<div class='itemConteudoLeft'>PLACA......: %P03</div>     <div>EIXOS.: %P04</div>
+			</div>
+			<div class='conteudo'>
+				<div class='itemConteudoLeft'>TARA........: %P05 KG</div> <div>DATA..: %P06 </div> 
+			</div> 
+			<div class='conteudo'>
+				<div class='itemConteudoLeft'>P. BRUTO..: %P07 KG</div> <div>DATA..: %P08 </div> 
+			</div> 
+			<div class='conteudo'>
+				<div class='itemConteudoLeft'>P. LIQ........: %P09 KG</div> <div>OPER.: %P10</div>
+			</div>		
+			<div class='conteudo'>
+				<div class='itemConteudoLeft' style='width: 100%'>CLIENTE...: %P13</div>
+			</div> 
+			<div class='conteudo'>
+				<div class='itemConteudoLeft' style='width: 100%'>PRODUTO: %P14</div>
+			</div>
+			<div class='conteudo'>
+				<div class='itemConteudoLeft' style='width: 100%'>OBSERV....: %P15</div>
+			</div>
+			<div class='rodape'>
+				<div class='bloco02BarraTitulo'>DATA IMPRESS&Atilde;O: %P16 </div> 
+			</div>
+		</div>
+	</body>
+</html>

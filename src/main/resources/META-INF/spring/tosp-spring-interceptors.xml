@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+	xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:mvc="http://www.springframework.org/schema/mvc"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:c="http://www.springframework.org/schema/c"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans
+		http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context
+		http://www.springframework.org/schema/context/spring-context.xsd
+		http://www.springframework.org/schema/mvc 
+		http://www.springframework.org/schema/mvc/spring-mvc.xsd">
+    
+    <bean class="tosp.foundation.core.kernel.cocontroller.CoControllerInterceptor" id="coControllerInterceptor" />
+    
+    <!-- <bean class="tosp.plugin.programacaonavio.segregated.asm.interceptor.MeuInterceptador" id="meuInterceptor"/>  -->
+
+    <mvc:interceptors>
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            
+            <!-- <mvc:exclude-mapping path="/resources/**"/>
+            <mvc:exclude-mapping path="/views/**"/> -->
+
+            <ref bean="coControllerInterceptor"/>
+        </mvc:interceptor>
+         <!--
+        <mvc:interceptor>
+	        
+	        <mvc:mapping path="/OperacaoNavio/fechar" />
+	        <ref bean="meuInterceptor"/>
+	    </mvc:interceptor>-->
+    </mvc:interceptors>
+
+</beans>

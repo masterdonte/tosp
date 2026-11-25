@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+	xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:jee="http://www.springframework.org/schema/jee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:c="http://www.springframework.org/schema/c"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans
+		http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context
+		http://www.springframework.org/schema/context/spring-context.xsd
+		http://www.springframework.org/schema/jee 
+		http://www.springframework.org/schema/jee/spring-jee.xsd">
+
+	<jee:jndi-lookup id="dataSource" jndi-name="java:jboss/datasources/tosp" />
+<!-- 	<jee:jndi-lookup id="dataSource" jndi-name="java:jboss/datasources/tospprod" /> -->
+	
+	<bean id="dataSourceDBCP2" class="org.apache.commons.dbcp2.BasicDataSource"
+		destroy-method="close">
+		<property name="driverClassName">
+			<value>oracle.jdbc.driver.OracleDriver</value>
+		</property>
+		<property name="url">
+			<!-- <value>jdbc:oracle:thin:@//192.168.0.82:1521/superhml</value> -->
+			<value>jdbc:oracle:thin:@//192.168.1.209:1521/manut</value>
+		</property>
+		<property name="username">
+			<value>tosp</value>
+		</property>
+		<property name="password">
+			<value>Athenas2015</value>
+		</property>
+		<property name="maxTotal">
+			<value>80</value>
+		</property>
+		<property name="maxIdle">
+			<value>15</value>
+		</property>
+		<property name="removeAbandonedOnMaintenance">
+			<value>true</value>
+		</property>
+		<property name="removeAbandonedOnBorrow">
+			<value>true</value>
+		</property>
+		<property name="logAbandoned">
+			<value>true</value>
+		</property>
+		<property name="removeAbandonedTimeout">
+			<value>120</value>
+		</property>
+		<property name="abandonedUsageTracking">
+			<value>true</value>
+		</property>
+	</bean>
+
+	<bean id="sessionFactory" class="org.springframework.orm.hibernate4.LocalSessionFactoryBean"
+		p:dataSource-ref="dataSource"
+		p:packagesToScan="tosp">
+		<property name="hibernateProperties">
+		    <props>
+				<prop key="hibernate.dialect">org.hibernate.dialect.Oracle10gDialect</prop>
+				<prop key="hibernate.show_sql">true</prop>
+				<prop key="hibernate.format_sql">false</prop>
+				<prop key="hibernate.use_sql_comments">false</prop>
+				
+				<prop key="hibernate.id.new_generator_mappings">true</prop>
+				<prop key="connection.autocommit">false</prop>
+				<prop key="hibernate.generate_statistics">false</prop>
+
+				<!-- configuração 2LC -->
+				<prop key="hibernate.cache.use_second_level_cache">false</prop>
+				<prop key="hibernate.cache.region.factory_class">org.jboss.as.jpa.hibernate4.infinispan.InfinispanRegionFactory</prop>
+				<prop key="hibernate.cache.infinispan.cachemanager">java:jboss/infinispan/hibernate</prop>
+				<prop key="hibernate.transaction.manager_lookup_class">org.hibernate.transaction.JBossTransactionManagerLookup</prop>
+		    </props>
+		</property>
+	</bean>
+
+</beans>

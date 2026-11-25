@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration xmlns="https://logging.apache.org/xml/ns"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-config-2.xsd">
+	
+	<Properties>
+		<Property name="LOG_DIR" value="/home/jboss/appServer_TOSP/athenas"/>
+  	</Properties>
+
+    <Appenders>
+        
+        <Console name="LogToConsole" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+        </Console>
+        
+        <RollingFile name="LogToRollingFile" fileName="${LOG_DIR}/cotrace/cotrace.log" 
+                    filePattern="${LOG_DIR}/cotrace/cotrace.%d{yyyy-MM-dd}.log.gz">
+	        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %m%n"/>
+	        <Policies>
+	            <TimeBasedTriggeringPolicy />
+	        </Policies>
+	    </RollingFile>
+	    
+	    <RollingFile name="fluxoMercadoria" fileName="${LOG_DIR}/fluxomercadoria.log" 
+                    filePattern="${LOG_DIR}/fluxomercadoria.%d{yyyy-MM-dd}.log">
+	        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %m%n"/>
+	        <Policies>
+	            <TimeBasedTriggeringPolicy />
+	        </Policies>
+	    </RollingFile>
+	    
+	    <RollingFile name="MiddleN4Dispatcher" fileName="${LOG_DIR}/MiddleN4Dispatcher.log" 
+                    filePattern="${LOG_DIR}/MiddleN4Dispatcher.%d{yyyy-MM-dd}.log">
+	        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %m%n"/>
+	        <Policies>
+	            <TimeBasedTriggeringPolicy />
+	        </Policies>
+	    </RollingFile>
+	    
+	    <RollingFile name="DuplicationRequest" fileName="${LOG_DIR}/DuplicationRequest.log" 
+                    filePattern="${LOG_DIR}/DuplicationRequest.%d{yyyy-MM-dd}.log">
+	        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %m%n"/>
+	        <Policies>
+	            <TimeBasedTriggeringPolicy />
+	        </Policies>
+	    </RollingFile>
+	    
+	    <RollingFile name="manutenirApontamento" fileName="${LOG_DIR}/manutenirApontamento.log" 
+                    filePattern="${LOG_DIR}/manutenirApontamento.%d{yyyy-MM-dd}.log">
+	        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %m%n"/>
+	        <Policies>
+	            <TimeBasedTriggeringPolicy />
+	        </Policies>
+	    </RollingFile>
+	    
+	    <RollingFile name="MiddleSiscomexDispatcher" fileName="${LOG_DIR}/MiddleSiscomexDispatcher.log" 
+                    filePattern="${LOG_DIR}/MiddleSiscomexDispatcher.%d{yyyy-MM-dd}.log">
+	        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %m%n"/>
+	        <Policies>
+	            <TimeBasedTriggeringPolicy />
+	        </Policies>
+	    </RollingFile>
+	    
+	    <RollingFile name="jobsemapasm" fileName="${LOG_DIR}/jobsemapasm.log" 
+                    filePattern="${LOG_DIR}/jobsemapasm.%d{yyyy-MM-dd}.log">
+	        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %m%n"/>
+	        <Policies>
+	            <TimeBasedTriggeringPolicy />
+	        </Policies>
+	    </RollingFile>
+
+    </Appenders>
+    <Loggers>
+        <Root level="INFO">
+            <AppenderRef ref="LogToConsole"/>
+            <AppenderRef ref="LogToRollingFile" level="WARN"/>
+        </Root>
+        <Logger level="INFO" name="fluxoMercadoria">
+        	<AppenderRef ref="fluxoMercadoria"></AppenderRef>
+        </Logger>
+        <Logger level="INFO" name="MiddleN4Dispatcher">
+        	<AppenderRef ref="MiddleN4Dispatcher"></AppenderRef>
+        </Logger>
+        <Logger level="INFO" name="DuplicationRequest">
+        	<AppenderRef ref="DuplicationRequest"></AppenderRef>
+        </Logger>
+        <Logger level="INFO" name="manutenirApontamento">
+        	<AppenderRef ref="manutenirApontamento"></AppenderRef>
+        </Logger>
+        <Logger level="INFO" name="MiddleSiscomexDispatcher">
+        	<AppenderRef ref="MiddleSiscomexDispatcher"></AppenderRef>
+        </Logger>
+        <Logger level="INFO" name="jobsemapasm">
+        	<AppenderRef ref="jobsemapasm"></AppenderRef>
+        </Logger>
+    </Loggers>
+</Configuration>

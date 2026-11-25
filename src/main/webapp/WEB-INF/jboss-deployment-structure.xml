@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-deployment-structure>
+	<deployment>
+		<resources>
+			<!-- <resource-root name="../../lib/plugins/template-plugin.jar" /> -->
+			<!-- <resource-root path="../../lib/plugins/modal-pedagio.jar"/> -->
+		</resources>
+		<exclude-subsystems>
+        	<subsystem name="logging" />
+    	</exclude-subsystems>
+	</deployment>
+</jboss-deployment-structure>

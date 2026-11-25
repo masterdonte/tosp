@@ -1,0 +1,7 @@
+<jboss-web>
+  <!-- security-domain>client-login</security-domain-->  
+  <context-root>tosp</context-root>
+  <!-- valve>
+     <class-name>org.apache.catalina.authenticator.SingleSignOn</class-name>
+   </valve-->
+</jboss-web>
