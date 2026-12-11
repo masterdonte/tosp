@@ -12,8 +12,8 @@ tospApp.controller('RelatorioDiversosController', [ '$scope', '$http', '$control
 				var usuario = entities[0];
 				var perfisUsuario = usuario.perfisUsuario.split(",");
 				perfisUsuario.forEach(function(d,i){
-					if(d.trim() == 'ADMINISTRADOR' || d.trim() == 'CCO' ){						
-						$scope.isAdmin = true; //break;						
+					if(d.trim() == 'ADMINISTRADOR' || d.trim() == 'CURADOR_PESAGEM_DIVERSOS' ){						
+						$scope.isAdmin = true;						
 					}
 				});					
 			}				
