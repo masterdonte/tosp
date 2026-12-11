@@ -82,4 +82,9 @@
 			<isAuditable>true</isAuditable>
 		</entity>
 	</audit>
+	<audit>
+		<entity name="hardware.pesagemdiversos">
+			<isAuditable>true</isAuditable>
+		</entity>
+	</audit>	
 </tosp>
