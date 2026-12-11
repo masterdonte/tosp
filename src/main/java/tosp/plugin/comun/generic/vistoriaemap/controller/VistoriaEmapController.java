@@ -50,7 +50,7 @@ public class VistoriaEmapController extends CoMaintainController<VistoriaEmapSer
         return CoEnumUtil.toJSON(KDEstado.class, getCulture());
     }
 
-    @RequestMapping(value = "/itens", method = RequestMethod.POST)
+    @RequestMapping(value = "/buscarItens", method = RequestMethod.POST)
     public String itens(@RequestBody String prJSON) {
         CoQueryObjectDynamic lCoQueryObjectDynamic = new CoQueryObjectDynamic();
         lCoQueryObjectDynamic.fromJSON(prJSON);
