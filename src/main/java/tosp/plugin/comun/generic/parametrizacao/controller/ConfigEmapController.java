@@ -103,7 +103,7 @@ public class ConfigEmapController extends CoController {
                 getCulture());
     }
 
-    @RequestMapping(value = "/perfisUsuarioLogado", method = RequestMethod.GET)
+    @RequestMapping(value = "/buscarPerfisUsuario", method = RequestMethod.GET)
     public String buscarPerfisUsuarioLogado() {
         ConfigEmapServiceActivity lService = new ConfigEmapServiceActivity(getCoContextExecution());
         return lService.DoPerfisDoUsuarioLogado();
