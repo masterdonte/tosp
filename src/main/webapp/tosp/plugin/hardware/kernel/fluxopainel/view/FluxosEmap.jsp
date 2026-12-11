@@ -58,7 +58,7 @@
 			"kdProcessarPrc"    	: "<c:url value='/FluxoPainel/processarFluxoPrc' />",
 			"kdProcessarPan"		: "<c:url value='/FluxoPainel/processarFluxoPan' />",
 			"kdProcessarBal"		: "<c:url value='/FluxoPainel/processarBalancaAdmin' />",
-			"kdPerfisUsuarioLogado" : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+			"kdPerfisUsuarioLogado" : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 			"kdConsultarMotorista"  : "<c:url value='/SuporteBilhete/consultarAreaMotorista' />",
 			"kdIncluirLog"  		: "<c:url value='/ManutenirSuporteLog/incluir' />",
 	};

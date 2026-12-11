@@ -116,7 +116,7 @@
 			"kdExcluirArquivoPedidoAtracacao"  : "<c:url value='/ManutenirPedidoAtracacao/deletarArquivoPedidoAtracacao' />",
 			
 			"kdBuscarHistoricoPedido"  		   : "<c:url value='/ManutenirPedidoAtracacao/filtrarHistoricoPedidoAtracacao' />",
-			"kdBuscarPerfisUsuarioLogado"      : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+			"kdBuscarPerfisUsuarioLogado"      : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 			"kdBuscarLinhaServico"      	   : "<c:url value='/LinhaServico/buscar' />",
 			"kdImprimir" 					   : "<c:url value='/ConfiguracaoEmap/report' />",
 			"kdBuscarTiposItemPA"  		       : "<c:url value='/ConfiguracaoEmap/buscarTiposItemPA' />",

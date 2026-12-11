@@ -13,7 +13,7 @@
 		"kdAtualizaQtdGranel" 		: "<c:url value='/ManutenirGetin/atualizarQtdGranel' />",
 		"kdEntradaDuplicada" 		: "<c:url value='/ManutenirGetin/entradaDuplicadaPan' />",
 		"kdAtualizarEixo" 			: "<c:url value='/ManutenirGetin/atualizarEixo' />",
-		"kdPerfisUsuarioLogado"     : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+		"kdPerfisUsuarioLogado"     : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 	};
 		
 	var KDEntity = {

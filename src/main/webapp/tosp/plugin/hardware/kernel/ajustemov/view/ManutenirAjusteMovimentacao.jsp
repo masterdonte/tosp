@@ -37,7 +37,7 @@
 			"kdBuscarMotivos" 	   		: "<c:url value='/AjusteMovimentacao/motivos' />",
 			"kdBuscarViagem" 	   		: "<c:url value='/NavioMovimento/buscar' />",
 			"kdBuscarFluxos" 	   		: "<c:url value='/AjusteMovimentacao/filtrarFluxoMercadoria' />",
-			"kdBuscarUsuarioLogado"  	: "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+			"kdBuscarUsuarioLogado"  	: "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 			"kdBuscarGrupoMercadoria"	: "<c:url value='/Mercadoria/buscarGrupoMercadoria' />",
 	};
  	

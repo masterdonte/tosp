@@ -52,7 +52,7 @@ var KDMessage = {
 		"kdListarEstadosAutorizacao" : "<c:url value='/AutorizacaoEmap/buscarEstadosAutorizacao'/>",
 		"kdListartiposAutorizacao"   : "<c:url value='/ManutenirAutorizacaoTipo/filtrar'/>",
 		"kdListarEntradaSaida"       : "<c:url value='/AutorizacaoEmap/buscarEntradaSaida'/>",
-		"kdBuscarUsuarioLogado"  	 : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",		
+		"kdBuscarUsuarioLogado"  	 : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",		
 	};
 		
 	var KDEntity = {

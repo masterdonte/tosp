@@ -26,7 +26,7 @@
 		"kdBuscarCliente"               : "<c:url value='/ManutenirCliente/filtrar' />",
 		"kdBuscarProduto"       		: "<c:url value='/ManutenirProdutoDiversos/filtrar' />",
 		"kdBuscarTransporte"            :  "<c:url value='/Transporte/buscar' />",
-		"kdBuscarPerfisUsuarioLogado"   : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+		"kdBuscarPerfisUsuarioLogado"   : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 		"kdImprimir" 					: "<c:url value='/ConfiguracaoEmap/report' />",
 	};
 

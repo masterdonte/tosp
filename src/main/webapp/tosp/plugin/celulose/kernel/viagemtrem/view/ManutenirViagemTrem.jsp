@@ -39,7 +39,7 @@
 		"kdBuscarCondutores"				: "<c:url value='/ManutenirCondutor/filtrar'></c:url>",		
 		"kdBuscarLinhasServico"				: "<c:url value='/LinhaServico/buscar'></c:url>",		
 		"kdListarEstados"					: "<c:url value='/Transporte/listar/estados'></c:url>",		
-		"kdBuscarPerfisUsuario"			    : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+		"kdBuscarPerfisUsuario"			    : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 		"kdFiltrarComposicaoTransporte"     : "<c:url value='/Composicao/filtrarTransporte' />",
 		"kdIncluirComposicaoTransporte"     : "<c:url value='/Composicao/incluirTransporte' />",
 		"kdExcluirComposicaoTransporte"     : "<c:url value='/ManutenirViagemTrem/excluirTransporte' />",

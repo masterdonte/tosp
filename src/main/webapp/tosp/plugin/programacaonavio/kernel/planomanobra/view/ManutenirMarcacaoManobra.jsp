@@ -65,7 +65,7 @@
 			"kdBuscarClienteLogado"         : "<c:url value='/Cliente/findUsuarioLogado' />",			
 			"kdListarMotivosDesatracacao"   : "<c:url value='/ManutenirMarcacaoManobra/buscarMotivosDesatracacao'/>",
 			"kdBuscarEmpresaAmarracao"      : "<c:url value='/ManutenirEmpresaEmap/filtrar'/>",
-			"kdBuscarUsuarioLogado"  	    : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+			"kdBuscarUsuarioLogado"  	    : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 			"kdDesatracarFundeioDefinitivo"	: "<c:url value='/ManutenirMarcacaoManobra/desatracarFundeioDefinitivo' />",
 			"kdDesatracarDefinitivoFundeio"	: "<c:url value='/ManutenirMarcacaoManobra/desatracarDefinitivoFundeio' />",
 	};

@@ -48,7 +48,7 @@
 			"kdIncluirTremPN" 	     				: "<c:url value='/ManutenirTremAutorizacaoAcesso/incluirTremPN' />",
 			"kdAlterarTremPN" 	     				: "<c:url value='/ManutenirTremAutorizacaoAcesso/alterarTremPN' />",
 			"kdExcluirTremPN" 	     				: "<c:url value='/ManutenirTremAutorizacaoAcesso/excluirTremPN' />",
-			"kdBuscarUsuarioLogado"  	 			: "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+			"kdBuscarUsuarioLogado"  	 			: "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 
 			"kdListarUsuarios"						:"<c:url value='/Usuario/autocomplete'/>",
 	};

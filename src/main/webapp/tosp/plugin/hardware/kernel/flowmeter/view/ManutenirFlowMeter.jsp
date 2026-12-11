@@ -75,7 +75,7 @@
 		"kdBuscarOperacaoJanela"    : "<c:url value='/ManutenirOperacaoJanela/filtrar' />",
 		"kdDevicesFiltrados"  		: "<c:url value='/ManutenirFlowMeterControl/filterDispositivos' />",
 		"kdBuscarFluxo"				: "<c:url value='/Fluxo/buscar' />",
-		"kdBuscarUsuarioLogado"  	: "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",			
+		"kdBuscarUsuarioLogado"  	: "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",			
 		"kdBuscarViagem" 	   		: "<c:url value='/NavioMovimento/buscar' />",
 		"kdBuscarGrupoMercadoria"	: "<c:url value='/Mercadoria/buscarGrupoMercadoria' />",
 		"kdBuscarTerminal"			: "<c:url value='/Terminal/buscar' />",

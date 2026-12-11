@@ -38,7 +38,7 @@
 		"kdBuscarClienteLogado"         : "<c:url value='/Cliente/findUsuarioLogado' />",
 		"kdBuscarGrupoMercadoria"       : "<c:url value='/Mercadoria/buscarGrupoMercadoria' />",
 		"kdImprimir" 					: "<c:url value='/ConfiguracaoEmap/report' />",
-		"kdBuscarPerfisUsuarioLogado"   : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+		"kdBuscarPerfisUsuarioLogado"   : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 		"kdPesagemReport"		        : "<c:url value='/RelatorioPesagem/pesagemReport' />",
 		"kdBuscarDispositivoFisico"     : "<c:url value='/ManutenirDispositivoFisico/filtrar' />",
 	};

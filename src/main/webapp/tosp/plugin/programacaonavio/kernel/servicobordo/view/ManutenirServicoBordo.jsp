@@ -47,7 +47,7 @@
 		"kdDownloadDocumentoServicoBordo"   : "<c:url value='/ManutenirServicoBordo/downloadDocumento'/>",
 		"kdBuscarTransporte"                :  "<c:url value='/Transporte/buscar' />",
 		"kdFiltrarOO" 			            : "<c:url value='/ConsultarOrgOperacional/filtrar' />",
-		"kdBuscarPerfisUsuarioLogado"       : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+		"kdBuscarPerfisUsuarioLogado"       : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 		"kdFiltrarAcessoServicoBordo"       : "<c:url value='/ManutenirServicoBordo/filtrarAcesso' />",
 		"kdIncluirAcessoServicoBordo"       : "<c:url value='/ManutenirServicoBordo/registrarEntrada' />",
 		"kdRegistrarSaidaAcessoServicoBordo": "<c:url value='/ManutenirServicoBordo/registrarSaida' />",

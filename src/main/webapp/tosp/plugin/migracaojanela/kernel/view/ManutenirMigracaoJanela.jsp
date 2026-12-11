@@ -37,7 +37,7 @@
 		"kdBuscarVeiculosOJO"	  	  : "<c:url value='/ManutenirMigracaoJanela/listarVeiculosOJO'/>",
 		"kdIncluirVeiculoOJD" 	  	  : "<c:url value='/ManutenirMigracaoJanela/incluirVeiculoOJD' />",
 		"kdListarVeiculosOJD"     	  : "<c:url value='/ManutenirMigracaoJanela/listarVeiculosOJD' />",
-		"kdBuscarPerfisUsuarioLogado" : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",		
+		"kdBuscarPerfisUsuarioLogado" : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",		
 	};
 		
 	var KDEntity = {
