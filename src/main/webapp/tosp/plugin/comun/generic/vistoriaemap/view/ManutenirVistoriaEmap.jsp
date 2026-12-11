@@ -25,12 +25,12 @@ var KDMessage = {
 		"kdAlterar" 				 : "<c:url value='/ManutenirVistoriaEmap/alterar' />",
 		"kdExcluir" 				 : "<c:url value='/ManutenirVistoriaEmap/delete' />",
 		"kdBuscarTransporte"  	     : "<c:url value='/Transporte/buscar' />",		
-		"kdFiltrarVistoriaItem"  	 : "<c:url value='/ManutenirVistoriaEmap/itens' />",
+		"kdFiltrarVistoriaItem"  	 : "<c:url value='/ManutenirVistoriaEmap/buscarItens' />",
 		"kdListarEstadosVistoria"    : "<c:url value='/ManutenirVistoriaEmap/buscarEstadosVistoria'/>",
 		"kdDesativarAtivarItem"    	 : "<c:url value='/ManutenirVistoriaEmap/ativarInativarItem' />",
 		"kdAtivarInativarTodosItens" : "<c:url value='/ManutenirVistoriaEmap/ativarInativarTodosItens' />",		
 		"kdJobBloqueio"    		     : "<c:url value='/ConfiguracaoEmap/jobBloqueio' />",
-		"kdBuscarUsuarioLogado"  	 : "<c:url value='/ConfiguracaoEmap/perfisUsuarioLogado' />",
+		"kdBuscarUsuarioLogado"  	 : "<c:url value='/ConfiguracaoEmap/buscarPerfisUsuario' />",
 		"kdListarChecklists"    	 : "<c:url value='/ManutenirChecklistVistoria/buscarCheklists' />",
 	};
 		
