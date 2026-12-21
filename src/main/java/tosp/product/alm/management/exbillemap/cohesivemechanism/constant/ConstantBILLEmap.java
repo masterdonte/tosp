@@ -4,24 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public abstract class ConstantBILLEmap {
-	//TODO Pegar esses valores dinamicamente                                         
-	public static final int COD_TAB_I   = 152;       //codigo do servico financeio  equivalente
-	public static final int COD_TAB_II  = 130;       //codigo do servico financeio  equivalente
-	public static final int COD_TAB_III = 153;       //codigo do servico financeio  equivalente
-	public static final int COD_TAB_V   = 170;       //codigo do servico financeio  equivalente
-	public static final int COD_TAB_VII = 155;       //codigo do servico financeio  equivalente
-	public static final int COD_TAB_VII_AM = 210;    //codigo do servico financeio  equivalente
-	public static final int COD_TAB_VII_CC = 250;    //codigo do servico financeio  equivalente
-	public static final int COD_TAB_VII_DV = 290;    //codigo do servico financeio  equivalente
-	
-	public static final int SER_COM_II     = 8661;    // select a.id, a.servicofinanceiroid, b.nome from bill.servicocomercial a
-	public static final int SER_COM_I      = 8662;    // inner join nucleus.servico b on b.id = a.servicofinanceiroid where tabelacomercialid = 82;
-	public static final int SER_COM_III    = 8663;    // codigo da tabela comercial equivalente
-	public static final int SER_COM_VII    = 8664;    // codigo da tabela comercial equivalente
-	public static final int SER_COM_V      = 8665;    // codigo da tabela comercial equivalente
-	public static final int SER_COM_VII_AM = 8666;    // codigo da tabela comercial equivalente
-	public static final int SER_COM_VII_CC = 8667;    // codigo da tabela comercial equivalente
-	public static final int SER_COM_VII_DV = 8668;    // codigo da tabela comercial equivalente
 
 	public static final String CS_TABELA_I      = "CS_TABELA_I";
 	public static final String CS_TABELA_II     = "CS_TABELA_II";
@@ -42,6 +24,7 @@ public abstract class ConstantBILLEmap {
 	
 	public static final String EMAP_EV_GERAR_APONTS_TABELAV = "EV_GERAR_APONTS_TABELAV";
 	public static final String EMAP_URL_KEY_VALIDARNF = "VALIDARNF";
+	public static final String EMAP_CENTRO_CUSTO_RM = "CENTRO_CUSTO_RM";
 	public final static String HIST_LONGO = "NAVIO: %s; COMPRIMENTO: %s; "
 			+ "DATA ATRAC: %s;  DATA DESAT: %s; TOTAL HORAS: %s;\n"
 			+ "BERCO: %s; AGENCIA: %s; %s;"
