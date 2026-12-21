@@ -36,7 +36,6 @@ import tosp.foundation.core.cohesivemechanism.coutil.CoJSON;
 import tosp.foundation.core.segregated.cosetting.model.CoSetting;
 import tosp.foundation.core.segregated.cosetting.model.CoSettingSpecification;
 import tosp.plugin.comun.generic.parametrizacao.constant.ConstantEmap;
-import tosp.product.alm.management.bill.kernel.apontamento.model.Apontamento;
 import tosp.product.alm.management.bill.kernel.notacobranca.model.ItemCobranca;
 import tosp.product.alm.management.bill.kernel.notacobranca.model.NotaCobranca;
 import tosp.product.alm.management.exbillemap.cohesivemechanism.constant.ConstantBILLEmap;
@@ -52,12 +51,12 @@ import tosp.product.alm.management.exbillemap.kernel.model.utils.ServicoTospRm;
 @SuppressWarnings("unchecked")
 public class TEBillValidarNotaTaskActivity extends TratadorEventoTaskActivity {
 
-	private final BigDecimal VALOR_MINIMO = new BigDecimal(250);
-	
+	private final BigDecimal VALOR_MINIMO = new BigDecimal(250);	
+	private String aCentroCustoRM;
+	private String aUrlValidarNota;	
 	private CoSettingSpecification aCoSettingSpecification;
 	private ExValidarNotaEmapTaskActivity aExValidarNotasTask;
 	private NotaCobranca aNotaCobranca;
-	private CoSetting aCoSetting;
 	private Long aNotaEspelhoId;
 	private String aResult;
 	private boolean aEnvioEmailCriacao = false;
@@ -74,12 +73,19 @@ public class TEBillValidarNotaTaskActivity extends TratadorEventoTaskActivity {
 
 	@Override
 	protected boolean prepareTask() {
-		aCoSetting = aCoSettingSpecification.findByModuleKey("BILL", ConstantBILLEmap.EMAP_URL_KEY_VALIDARNF);
-
-		if (aCoSetting == null) {
+		CoSetting lCoSetting = aCoSettingSpecification.findByModuleKey("BILL", ConstantBILLEmap.EMAP_URL_KEY_VALIDARNF);
+			
+		if (lCoSetting == null)
 			aCoMessageList.add(aCoLocalization.getMessage("msgGenericDetail", KDType.kdError, "Constante de URL não encontrada"));
-			return false;
-		}
+		
+		aUrlValidarNota = lCoSetting.getValue();
+		
+		lCoSetting = aCoSettingSpecification.findByModuleKey("BILL", ConstantBILLEmap.EMAP_CENTRO_CUSTO_RM);
+		
+		if (lCoSetting == null)
+			aCoMessageList.add(aCoLocalization.getMessage("msgGenericDetail", KDType.kdError, "Centro de custo não cadastrado"));
+		
+		aCentroCustoRM = lCoSetting.getValue();
 
 		String lParametros = aMensagem.getParametros() == null ? aMensagem.getParametrosExtensao() : aMensagem.getParametros();
 
@@ -119,8 +125,7 @@ public class TEBillValidarNotaTaskActivity extends TratadorEventoTaskActivity {
 		try {
 			ObjectMapper aMapper = new ObjectMapper();
 			String jsonString = aMapper.writeValueAsString(criaMovimento());
-			notificarPost(aCoSetting.getValue(), jsonString);
-			//System.out.println(jsonString);
+			notificarPost(aUrlValidarNota, jsonString);			
 		} catch (JsonProcessingException e) {
 			aCoMessageList.add(aCoLocalization.getMessage("msgGenericDetail", KDType.kdError, "Erro ao converter JSON"));
 		}
@@ -133,7 +138,7 @@ public class TEBillValidarNotaTaskActivity extends TratadorEventoTaskActivity {
 		Tmovratccu tmovratccu = new Tmovratccu();
 		tmovratccu.setIdmovratccu(-1);
 		tmovratccu.setCodcoligada(1);
-		tmovratccu.setCodccusto("08.01.02.04.01"); //prevs "07.01.02.04.01" "06.01.02.04.01". Mudança chamado 46081
+		tmovratccu.setCodccusto(aCentroCustoRM); 
 		tmovratccu.setPercentual("100");
 		
 		Tmov tmov = new Tmov();
@@ -186,12 +191,13 @@ public class TEBillValidarNotaTaskActivity extends TratadorEventoTaskActivity {
 	private void processarArmazContainer() {
 		HashMap<Integer, ClusterServicoRm> lClusterServicos = new HashMap<Integer, ClusterServicoRm>();
 		
-		List<ItemCobranca> lItens = (List<ItemCobranca>) CollectionUtils.select(aExValidarNotasTask.getItensNota(), new HelperUtils.PredicadoByArmzContainer());
-		List<ServicoTospRm> lServTabV = (List<ServicoTospRm>) CollectionUtils.select(aExValidarNotasTask.getServicosTospRm(), new HelperUtils.PredicadoByCodigo(ConstantBILLEmap.COD_TAB_V));
-		
+		List<ItemCobranca> lItens = (List<ItemCobranca>) CollectionUtils.select(aExValidarNotasTask.getItensNota(), new HelperUtils.PredicadoByServicoComercial(
+		        aExValidarNotasTask.getConfigServicosComerciais(), "CS_TABELA_V"
+		));
+				
 		for (ItemCobranca item : lItens) {			
-			Apontamento lApt = (Apontamento) CollectionUtils.find(aExValidarNotasTask.getApontamentos(), new HelperUtils.PredicadoByApontamentoId(item.getApontamentoId()));
-			ServicoTospRm lServicoRm = aExValidarNotasTask.getServicoTabV(lServTabV, lApt.getMercadoriaId(), lApt.getDiscriminador());			
+			ServicoTospRm lServicoRm = aExValidarNotasTask.getServicoTabV(item);
+			
 			Map<?, BigDecimal> lMap = aExValidarNotasTask.getPrecoUnitAndQuantidade(item);			
 			
 			ClusterServicoRm tempServico = new ClusterServicoRm(lMap.get("precounit"), lServicoRm);
@@ -210,8 +216,10 @@ public class TEBillValidarNotaTaskActivity extends TratadorEventoTaskActivity {
 		}
 	}
 
-	private void processarDemaisTabelas() {
-		List<ItemCobranca> lItens = (List<ItemCobranca>) CollectionUtils.select(aExValidarNotasTask.getItensNota(),new HelperUtils.PredicadoByDemaisTabelas());
+	private void processarDemaisTabelas() {		
+		List<ItemCobranca> lItens = (List<ItemCobranca>) CollectionUtils.select(aExValidarNotasTask.getItensNota(),new HelperUtils.PredicadoByServicoComercial(
+			        aExValidarNotasTask.getConfigServicosComerciais(), "CS_TABELA_I", "CS_TABELA_II", "CS_TABELA_III", "CS_TABELA_VII", "CS_TABELA_VII_AM"
+		));
 		
 		for (int i = 0; i < lItens.size(); i++) {
 			ItemCobranca lItemCobranca = aExValidarNotasTask.getItensNota().get(i);
@@ -230,8 +238,11 @@ public class TEBillValidarNotaTaskActivity extends TratadorEventoTaskActivity {
 		BigDecimal lPrecoUnit = new BigDecimal(0);;
 		BigDecimal lQtdTotal = new BigDecimal(0);
 		ServicoTospRm lServicoRm = null;
+				
+		List<ItemCobranca> lItens = (List<ItemCobranca>) CollectionUtils.select(aExValidarNotasTask.getItensNota(), new HelperUtils.PredicadoByServicoComercial(
+			        aExValidarNotasTask.getConfigServicosComerciais(), "CS_TABELA_VII_CC"
+		));
 		
-		List<ItemCobranca> lItens = (List<ItemCobranca>) CollectionUtils.select(aExValidarNotasTask.getItensNota(), new HelperUtils.PredicadoByPesagemContainerCheio());		
 		for (ItemCobranca item : lItens) {			
 			Map<?, BigDecimal> lMap = aExValidarNotasTask.getPrecoUnitAndQuantidade(item);			
 			
@@ -286,7 +297,7 @@ public class TEBillValidarNotaTaskActivity extends TratadorEventoTaskActivity {
 		custItem.setIdmov(-1);
 		custItem.setCodcoligada(1);
 		custItem.setNseqitmmov(i + 1);
-		custItem.setCodccusto("08.01.02.04.01"); //prevs "07.01.02.04.01" "06.01.02.04.01". 05-02-2025 15:42
+		custItem.setCodccusto(aCentroCustoRM);
 		custItem.setPercentual("100");
 
 		itens.add(item);
