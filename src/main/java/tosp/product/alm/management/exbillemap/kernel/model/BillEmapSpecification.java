@@ -17,6 +17,7 @@ import tosp.product.alm.management.bill.kernel.notacobranca.model.NotaCobranca;
 import tosp.product.alm.management.bill.kernel.notaespelho.model.NotaEspelho;
 import tosp.product.alm.management.exbillemap.cohesivemechanism.constant.ConstantBILLEmap;
 import tosp.product.alm.management.exbillemap.kernel.model.utils.ClientesBillDTO;
+import tosp.product.alm.management.exbillemap.kernel.model.utils.ConfigServicoComercialDTO;
 import tosp.product.alm.management.exbillemap.kernel.model.utils.InfoDocumentalMercadoriaDTO;
 import tosp.product.alm.management.exbillemap.kernel.model.utils.PlanoAtracacaoDTO;
 import tosp.product.alm.management.exbillemap.kernel.model.utils.TmvOpmDTO;
@@ -553,6 +554,28 @@ public class BillEmapSpecification extends CoRepository{
         lQuery.setResultTransformer(Transformers.aliasToBean(TotalServicoDTO.class));
         return lQuery.list();
     }
+	
+	public List<ConfigServicoComercialDTO> getConfigServicosComerciais() {
+
+	    StringBuilder lSql = new StringBuilder("SELECT A.ID AS servicoComercialId, ");
+	    lSql.append("A.SERVICOFINANCEIROID AS servicoFinanceiroId, B.CONSTANTE AS constante ");
+	    lSql.append("FROM BILL.SERVICOCOMERCIAL A ");
+	    lSql.append("INNER JOIN NUCLEUS.SERVICO B ON B.ID = A.SERVICOFINANCEIROID ");
+	    lSql.append("INNER JOIN BILL.TABELACOMERCIAL C ON C.ID = A.TABELACOMERCIALID ");
+	    lSql.append("WHERE C.ESTADO = 1");
+
+	    SQLQuery lQuery = aSession.createSQLQuery(lSql.toString());
+
+	    lQuery.addScalar("servicoComercialId");
+	    lQuery.addScalar("servicoFinanceiroId");
+	    lQuery.addScalar("constante");
+
+	    lQuery.setResultTransformer(
+	        Transformers.aliasToBean(ConfigServicoComercialDTO.class)
+	    );
+
+	    return lQuery.list();
+	}
 	
 	public InfoDocumentalMercadoriaDTO getInfoDocumentalMercadoria(Mercadoria prMercadoria) {
 		StringBuilder lSql = new StringBuilder();
