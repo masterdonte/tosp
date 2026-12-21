@@ -4,13 +4,16 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import org.apache.commons.collections.Predicate;
 
 import tosp.product.alm.management.bill.kernel.apontamento.model.Apontamento;
 import tosp.product.alm.management.bill.kernel.notacobranca.model.ItemCobranca;
-import tosp.product.alm.management.exbillemap.cohesivemechanism.constant.ConstantBILLEmap;
 
 public class HelperUtils {
 
@@ -164,33 +167,26 @@ public class HelperUtils {
 			return servico.getTempo() == tipo && servico.getCarga().equals(carga) && desc.contains(servico.getDescricao());
 		}
 	}
+		
+	public static class PredicadoByServicoComercial implements Predicate {
 
-	public static class PredicadoByPesagemContainerCheio implements Predicate{		
-		@Override
-		public boolean evaluate(Object object) {
-			ItemCobranca item = (ItemCobranca) object;			
-			return item.getServicoComercialId() == ConstantBILLEmap.SER_COM_VII_CC;
-		}
-	}
-	
-	public static class PredicadoByDemaisTabelas implements Predicate{		
-		@Override
-		public boolean evaluate(Object object) {
-			ItemCobranca item = (ItemCobranca) object;			
-			return  item.getServicoComercialId() == ConstantBILLEmap.SER_COM_I 
-					|| item.getServicoComercialId() == ConstantBILLEmap.SER_COM_II
-					|| item.getServicoComercialId() == ConstantBILLEmap.SER_COM_III
-					|| item.getServicoComercialId() == ConstantBILLEmap.SER_COM_VII
-					|| item.getServicoComercialId() == ConstantBILLEmap.SER_COM_VII_AM;
-		}
-	}
-	
-	public static class PredicadoByArmzContainer implements Predicate{
-		@Override
-		public boolean evaluate(Object object) {
-			ItemCobranca item = (ItemCobranca) object;			
-			return item.getServicoComercialId() == ConstantBILLEmap.SER_COM_V;
-		}
+	    private final Set<Long> aServicosComerciais = new HashSet<Long>();
+
+	    public PredicadoByServicoComercial(List<ConfigServicoComercialDTO> prConfiguracoes, String... prConstantes) {
+	        List<String> lConstantes = Arrays.asList(prConstantes);
+
+	        for (ConfigServicoComercialDTO lConfig : prConfiguracoes) {
+	            if (lConstantes.contains(lConfig.getConstante())) {
+	                aServicosComerciais.add(lConfig.getServicoComercialId());
+	            }
+	        }
+	    }
+
+	    @Override
+	    public boolean evaluate(Object object) {
+	        ItemCobranca item = (ItemCobranca) object;
+	        return aServicosComerciais.contains(item.getServicoComercialId());
+	    }
 	}
 	
 	public static class PredicadoByApontamentoId implements Predicate {
