@@ -169,7 +169,7 @@ public class TEBillValidarNotaTaskActivity extends TratadorEventoTaskActivity {
 		processarArmazContainer();
 		
 		BigDecimal lValorNota = aNotaCobranca.getValor();
-		if(aNotaCobranca.getValor().compareTo(VALOR_MINIMO) == -1 ) {
+		if(aNotaCobranca.getValor().compareTo(VALOR_MINIMO) < 0 ) {
 			lValorNota = VALOR_MINIMO;
 			BigDecimal lPrecoUnit =  VALOR_MINIMO.subtract(aNotaCobranca.getValor()).setScale(2, RoundingMode.CEILING);
 			ServicoTospRm lServico = aExValidarNotasTask.getServicoDiferencialPreco(aCodTabValMin);
